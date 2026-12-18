@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="lo">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554"><link rel="manifest" href="/manifest.webmanifest">
+<title>Smart Invoice AI</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">SI</div><div><b>Smart Invoice AI</b><small>ລະບົບຈັດການອໍເດີ ແລະໃບບິນ</small></div></div><span class="online">● ພ້ອມໃຊ້ງານ</span></header>
+<nav><button class="tab active" data-page="order">ວິເຄາະອໍເດີ</button><button class="tab" data-page="invoices">ໃບບິນ</button><button class="tab" data-page="customers">ລູກຄ້າ</button><button class="tab" data-page="settings">ຕັ້ງຄ່າ</button></nav>
+<main>
+<section id="order" class="page active">
+<div class="heading"><div><h1>ສ້າງອໍເດີໃໝ່</h1><p>ວາງຂໍ້ຄວາມ ຫຼື ເພີ່ມຮູບແຊັດໃຫ້ AI ອ່ານ</p></div></div>
+<div class="card">
+<label>ຂໍ້ຄວາມສົນທະນາລູກຄ້າ</label><textarea id="chatText" rows="5" placeholder="Copy ຂໍ້ຄວາມຈາກ Messenger / WhatsApp ມາວາງບ່ອນນີ້..."></textarea>
+<label class="mt">ຮູບ Screenshot ຫຼື ໃບສັ່ງຊື້</label><input id="images" type="file" accept="image/*" multiple><div id="preview" class="preview"></div>
+<button id="analyze" class="primary full">✦ ວິເຄາະດ້ວຍ AI</button><p class="hint">ກວດສອບທຸກຂໍ້ມູນກ່ອນບັນທຶກ. AI ຈະບໍ່ເດົາຂໍ້ມູນທີ່ບໍ່ພົບ.</p>
+</div>
+<div id="result" class="card hidden">
+<div class="section-title"><h2>ກວດສອບຂໍ້ມູນອໍເດີ</h2><span class="tag">ແກ້ໄຂໄດ້</span></div>
+<div class="formgrid">
+<div><label>ຊື່ລູກຄ້າ</label><input id="customer_name"></div><div><label>ເບີໂທ</label><input id="phone"></div>
+<div><label>ບ້ານ</label><input id="village"></div><div><label>ເມືອງ</label><input id="district"></div>
+<div><label>ແຂວງ</label><input id="province"></div><div><label>ບໍລິສັດຂົນສົ່ງ</label><input id="shipping_company"></div>
+<div class="wide"><label>ລາຍລະອຽດທີ່ຢູ່</label><input id="address_detail"></div>
+</div>
+<div class="section-title mt"><h2>ລາຍການສິນຄ້າ</h2><button id="addItem" class="secondary">+ ເພີ່ມສິນຄ້າ</button></div>
+<div id="items"></div>
+<div class="formgrid totals">
+<div><label>ຄ່າສົ່ງ</label><input id="shipping_fee" type="number" min="0" placeholder="0"></div><div><label>ສ່ວນຫຼຸດ</label><input id="discount" type="number" min="0" placeholder="0"></div><div><label>ຮັບເງິນແລ້ວ</label><input id="amount_paid" type="number" min="0" placeholder="0"></div></div>
+<label class="mt">ໝາຍເຫດ</label><textarea id="notes" rows="2"></textarea>
+<div class="grand"><span>ຍອດລວມ</span><strong id="grandTotal">0 LAK</strong></div>
+<button id="saveInvoice" class="primary full">ຢືນຢັນ ແລະ ບັນທຶກໃບບິນ</button>
+</div></section>
+<section id="invoices" class="page"><div class="heading"><div><h1>ປະຫວັດໃບບິນ</h1><p>ຄົ້ນຫາ ແລະພິມໃບບິນເກົ່າ</p></div></div><input id="invoiceSearch" placeholder="ຄົ້ນຫາຊື່ ຫຼື ເລກທີໃບບິນ"><div id="invoiceList"></div></section>
+<section id="customers" class="page"><div class="heading"><div><h1>ຂໍ້ມູນລູກຄ້າ</h1><p>ລູກຄ້າຈະຖືກເພີ່ມຈາກໃບບິນທີ່ບັນທຶກ</p></div></div><input id="customerSearch" placeholder="ຄົ້ນຫາຊື່ ຫຼື ເບີໂທ"><div id="customerList"></div></section>
+<section id="settings" class="page"><div class="heading"><div><h1>ຕັ້ງຄ່າຮ້ານ</h1><p>ຂໍ້ມູນທີ່ຈະສະແດງໃນໃບບິນ</p></div></div><div class="card"><label>ຊື່ຮ້ານ</label><input id="shopName" placeholder="ຊື່ຮ້ານຂອງທ່ານ"><label class="mt">ເບີໂທຮ້ານ</label><input id="shopPhone" placeholder="020..."><label class="mt">ສະກຸນເງິນ</label><select id="currency"><option value="LAK">LAK - ກີບ</option><option value="THB">THB - ບາດ</option></select><button id="saveSettings" class="primary full mt">ບັນທຶກການຕັ້ງຄ່າ</button><p class="hint">ຂໍ້ມູນໃບບິນ ແລະລູກຄ້າໃນລຸ້ນທົດລອງນີ້ເກັບໄວ້ໃນ Browser ຂອງເຄື່ອງນີ້.</p></div></section>
+</main><div id="toast" role="status"></div><script src="/app.js"></script>
+</body></html>
