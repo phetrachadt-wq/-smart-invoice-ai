@@ -1,0 +1,8 @@
+{
+  "appId": "la.smartinvoice.ai",
+  "appName": "Smart Invoice AI",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  }
+}
